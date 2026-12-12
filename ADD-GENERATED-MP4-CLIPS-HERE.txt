@@ -1,0 +1,1 @@
+Place the nine generated MP4 files listed in the root README in this folder. The website loads them when their sections approach the viewport.
