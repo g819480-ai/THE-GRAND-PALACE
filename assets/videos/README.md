@@ -1,15 +1,26 @@
 # Video assets
 
-Place the nine authorized, production-ready MP4 clips in this directory using these exact filenames:
+The website expects these nine MP4 files with the exact filenames below:
 
-- `hero-palace.mp4`
-- `floor-01-arrival.mp4`
-- `floor-02-dining.mp4`
-- `floor-03-wellness.mp4`
-- `floor-04-suites.mp4`
-- `floor-05-rooftop.mp4`
-- `room-deluxe.mp4`
-- `room-premier.mp4`
-- `room-presidential.mp4`
+- `hero-palace.mp4` — generated and verified
+- `floor-01-arrival.mp4` — pending
+- `floor-02-dining.mp4` — pending
+- `floor-03-wellness.mp4` — pending
+- `floor-04-suites.mp4` — pending
+- `floor-05-rooftop.mp4` — pending
+- `room-deluxe.mp4` — pending
+- `room-premier.mp4` — pending
+- `room-presidential.mp4` — pending
 
-No fake, empty, renamed-image, or copyrighted footage is included by this repository. The website uses each file’s SVG poster until the corresponding authorized MP4 is supplied.
+## Generated asset
+
+`hero-palace.mp4` was generated for this repository with MiniMax H3 and verified as a playable MP4:
+
+- Resolution: 1344 × 768
+- Frame rate: 24 fps
+- Measured duration: 5.166667 seconds
+- Video codec: H.264, yuv420p
+- Audio stream: AAC stream present; the website still starts playback muted
+- Content: original fictional THE GRAND PALACE luxury-hotel establishing shot
+
+The remaining eight clips are intentionally not represented by fake, empty, renamed-image, or copyrighted placeholders. Their SVG posters remain available until genuine authorized MP4 footage is supplied.
