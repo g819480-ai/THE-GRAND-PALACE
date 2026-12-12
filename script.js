@@ -4,9 +4,11 @@
   const soundText = document.querySelector(".sound-text");
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".main-nav");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let soundOn = false;
 
-  // Load a clip only when its section is close to the viewport.
+  // Load clips only when their section reaches the viewport. Poster artwork remains
+  // visible until a real MP4 is available and playback succeeds.
   function prepare(video) {
     if (!video.dataset.loaded && video.dataset.src) {
       video.src = video.dataset.src;
@@ -16,13 +18,15 @@
   }
 
   async function play(video) {
+    if (reducedMotion) return;
     prepare(video);
     try {
       video.muted = !soundOn;
       await video.play();
       video.closest(".video-section")?.classList.add("is-playing");
     } catch (_) {
-      // Autoplay may be blocked by device/browser policy; the poster remains visible.
+      // Browser policy or a missing MP4 can block playback; the poster remains visible.
+      video.closest(".video-section")?.classList.add("video-unavailable");
     }
   }
 
@@ -30,6 +34,16 @@
     video.pause();
     video.closest(".video-section")?.classList.remove("is-playing");
   }
+
+  videos.forEach(video => {
+    video.addEventListener("error", () => {
+      pause(video);
+      video.closest(".video-section")?.classList.add("video-unavailable");
+    });
+    video.addEventListener("loadeddata", () => {
+      video.closest(".video-section")?.classList.remove("video-unavailable");
+    });
+  });
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -41,7 +55,7 @@
         pause(video);
       }
     });
-  }, { threshold: [0, 0.2, 0.35, 0.6], rootMargin: "80px 0px 80px 0px" });
+  }, { threshold: [0, 0.35, 0.6], rootMargin: "0px" });
 
   document.querySelectorAll("[data-video-section]").forEach(section => observer.observe(section));
 
@@ -51,7 +65,10 @@
 
   soundButton?.addEventListener("click", () => {
     soundOn = !soundOn;
-    videos.forEach(video => { video.muted = !soundOn; });
+    videos.forEach(video => {
+      video.muted = !soundOn;
+      if (soundOn && video.closest(".video-section")?.classList.contains("is-playing")) play(video);
+    });
     soundButton.setAttribute("aria-pressed", String(soundOn));
     soundText.textContent = soundOn ? "SOUND ON" : "SOUND OFF";
   });
